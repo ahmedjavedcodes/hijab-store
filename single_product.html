@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Single View</title>
+  <link rel="shortcut icon" href="media\home page\logo\logo.jpg" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+  * {
+    font-family: "Inter", sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  /* Mobile menu animation */
+  .slide-in {
+    transform: translateX(0%);
+    opacity: 1;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .slide-out {
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .mobile-menu {
+    display: block;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f3f4f6;
+    color: #111827;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-menu:hover {
+    color: #6b7280;
+  }
+</style>
+
+<body class="font-[Inter] bg-gray-50 text-gray-800">
+  <div id="header"></div>
+
+  <!-- filled dynamically -->
+  <section id="product-section"
+    class="max-w-6xl mx-auto py-0 px-5 grid grid-cols-1 md:grid-cols-2 gap-4 items-center mb-6 sm:mb-10">
+    <!-- Filled dynamically -->
+
+  </section>
+
+  <section class="py-0 md:py-3">
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+      <h1 class="text-4xl font-bold xl:text-6xl mb-12 text-center">
+        Our Products
+      </h1>
+
+      <div class="grid grid-cols-1 gap-6 sm:gap-6 md:grid-cols-3 lg:grid-cols-3 lg:gap-24 xl:gap-36">
+        <!-- Accessories -->
+        <div class="relative flex flex-col items-center hover:scale-105">
+          <a href="accessories.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+            <img src="media\home page\Hijabs\3.png" alt="Accessories"
+              class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+          </a>
+          <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+            Accessories
+          </h1>
+        </div>
+
+        <!-- Abayas -->
+        <div class="relative flex flex-col items-center hover:scale-105">
+          <a href="abayas.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+            <img src="media\home page\Hijabs\4.PNG" alt="Abayas"
+              class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+          </a>
+          <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+            Abayas
+          </h1>
+        </div>
+
+        <!-- Bundles -->
+        <div class="relative flex flex-col items-center hover:scale-105">
+          <a href="bundles.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+            <img src="media\home page\Hijabs\1.png" alt="Bundles"
+              class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+          </a>
+          <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+            Bundles
+          </h1>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="footer"></div>
+
+  <script src="assets/js/load_header.js"></script>
+  <script src="assets/js/load_footer.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const productSection = document.getElementById("product-section");
+      const stored = localStorage.getItem("selectedProduct");
+      const product = stored ? JSON.parse(stored) : null;
+
+      if (!product) {
+        productSection.innerHTML = `<p class="text-center text-gray-600 text-lg">No product found.</p>`;
+        return;
+      }
+
+      productSection.innerHTML = `
+        <!-- Product Image -->
+        <div class="flex justify-center">
+          <div class="relative w-[300px] md:w-[350px] lg:w-[400px]">
+            <img src="${product.img}" alt="${product.name}"
+              class="w-full h-auto object-contain rounded-md shadow-md" />
+            <div class="bg-red-500 text-white text-[12px] w-10 text-center absolute top-0 left-0">-21%</div>
+            <div class="bg-gray-600 text-white text-xs font-bold py-[2px] w-20 text-center absolute top-7 left-0">
+              In Stock
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Details -->
+        <div>
+          <h4 class="text-gray-500 font-semibold text-sm">Hijab Gallery</h4>
+          <h1 class="text-2xl md:text-3xl font-bold mt-1">${product.name}</h1>
+
+          <div class="flex gap-3 items-center mt-3">
+            <span id="product-price" class="text-red-500 text-2xl font-semibold"> Rs. ${product.price}</span>
+          </div>
+
+          <p class="text-gray-600 mt-4 leading-relaxed">
+            We deals in the Premium and Quality Products.
+          </p>
+
+          <div class="grid grid-rows-2 sm:grid-rows-1 gap-4 mt-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-start w-full gap-4">
+              <div class="flex items-center rounded-md">
+                <button id="qty-decrease" class="px-3 py-1 border border-gray-300 border-r-0 hover:bg-gray-100">-</button>
+                <input id="qty-input" type="number" value="1" min="1"
+                  class="w-12 text-center border-t border-b border-gray-300 focus:outline-none py-1" />
+                <button id="qty-increase" class="px-3 py-1 border border-gray-300 border-l-0 hover:bg-gray-100">+</button>
+              </div>
+
+              <div class="flex justify-start gap-3 w-full sm:w-auto">
+                <button id="add-to-cart-btn"
+                  class="bg-black text-white px-4 py-2 text-sm font-medium border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                  Add to Cart
+                </button>
+                <a href="cart.html"
+                  class="bg-black text-white px-4 py-2 text-sm font-medium border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                  View Cart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Quantity logic
+      const qtyInput = document.getElementById("qty-input");
+      const decreaseBtn = document.getElementById("qty-decrease");
+      const increaseBtn = document.getElementById("qty-increase");
+      const addBtn = document.getElementById("add-to-cart-btn");
+
+      decreaseBtn?.addEventListener("click", () => {
+        const val = Math.max(1, parseInt(qtyInput.value) - 1);
+        qtyInput.value = val;
+      });
+
+      increaseBtn?.addEventListener("click", () => {
+        qtyInput.value = parseInt(qtyInput.value) + 1;
+      });
+
+      addBtn?.addEventListener("click", () => {
+        const qty = parseInt(qtyInput.value) || 1;
+        for (let i = 0; i < qty; i++) {
+          addToCart(product.name, product.price, product.img);
+        }
+        qtyInput.value = 1;
+      });
+    });
+  </script>
+</body>
+
+</html>

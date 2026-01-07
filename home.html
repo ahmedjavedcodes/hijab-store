@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Modest</title>
+  <link rel="shortcut icon" href="media\home page\logo\logo.jpg" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: "Inter", sans-serif;
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    /* Mobile menu animation */
+    .slide-in {
+      transform: translateX(0%);
+      opacity: 1;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .slide-out {
+      transform: translateX(100%);
+      opacity: 0;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .mobile-menu {
+      display: block;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f3f4f6;
+      color: #111827;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu:hover {
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body class="bg-[#faf7f1]">
+  <div id="header"></div>
+  <main class="bg-[#faf7f1]">
+    <!-- Hero Slider Section -->
+    <section class="relative overflow-hidden w-full">
+      <div id="slider" class="flex transition-transform duration-700 ease-in-out w-full">
+        <div class="flex-shrink-0 w-full flex items-center justify-center">
+          <img src="media\home page\slider\1.png" alt="Slide 1" class="w-full h-auto object-contain" />
+        </div>
+        <div class="flex-shrink-0 w-full flex items-center justify-center">
+          <img src="media\home page\slider\2.png" alt="Slide 2" class="w-full h-auto object-contain" />
+        </div>
+        <div class="flex-shrink-0 w-full flex items-center justify-center">
+          <img src="media\home page\slider\3.png" alt="Slide 3" class="w-full h-auto object-contain" />
+        </div>
+      </div>
+
+      <button id="prev"
+        class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/70 hover:bg-white text-black p-2 rounded-full shadow-md">
+        &#10094;
+      </button>
+      <button id="next"
+        class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/70 hover:bg-white text-black p-2 rounded-full shadow-md">
+        &#10095;
+      </button>
+    </section>
+
+    <!-- Hijabs Heading  -->
+    <section class="flex justify-between items-center py-4 px-6 md:py-6 md:px-8 lg:py-8 lg:px-10">
+      <!-- heading -->
+      <h1 class="text-2xl font-semibold md:text-4xl xl:text-6xl">
+        Hijabs
+      </h1>
+      <div>
+        <a href="hijabs.html"
+          class="flex gap-2 items-center border border-gray-600 px-2 py-1 text-xs md:text-base lg:text-lg">
+          Show More
+          <div class="text-xs">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-move-right-icon lucide-move-right">
+              <path d="M18 8L22 12L18 16" />
+              <path d="M2 12H22" />
+            </svg>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Hijabs  -->
+    <section class="grid grid-cols-2 gap-4 px-6 md:grid-cols-4 ">
+
+      <!-- card1 -->
+      <div class=" relative flex flex-col items-center hover:scale-105">
+        <!-- image -->
+        <a href="hijabs.html" class="max-w-[550px] shadow-sm shadow-gray-500">
+          <img src="media\home page\Hijabs\1.png" alt="Cashmere Pashmina" class="w-full h-auto object-contain">
+        </a>
+        <!-- text -->
+        <h1 class="text-center py-3 font-semibold text-sm md:text-base md:py-4 lg:text-xl xl:text-2xl lg;py-5">
+          Georgette Hijab
+        </h1>
+      </div>
+      <!-- card2 -->
+      <div class=" relative flex flex-col items-center hover:scale-105 ">
+        <!-- image -->
+        <a href="hijabs.html" class="max-w-[550px] shadow-sm shadow-gray-500">
+          <img src="media\home page\Hijabs\2.png" alt="Cashmere Pashmina" class="w-full h-auto object-contain">
+        </a>
+        <!-- text -->
+        <h1 class="text-center py-3 font-semibold text-sm md:text-base md:py-4 lg:text-xl xl:text-2xl lg;py-5">
+          Viscose Hijab
+        </h1>
+      </div>
+      <!-- card3 -->
+      <div class=" relative flex flex-col items-center hover:scale-105">
+        <!-- image -->
+        <a href="hijabs.html" class="max-w-[550px] shadow-sm shadow-gray-500">
+          <img src="media\home page\Hijabs\3.png" alt="Cashmere Pashmina" class="w-full h-auto object-contain">
+        </a>
+        <!-- text -->
+        <h1 class="text-center py-3 font-semibold text-sm md:text-base md:py-4 lg:text-xl xl:text-2xl lg;py-5">
+          Premium Georgette Hijab
+        </h1>
+      </div>
+
+      <!-- card4 -->
+      <div class=" relative flex flex-col items-center hover:scale-105">
+        <!-- image -->
+        <a href="hijabs.html" class="max-w-[550px] shadow-sm shadow-gray-500">
+          <img src="media\home page\Hijabs\4.png" alt="Cashmere Pashmina" class="w-full h-auto object-contain">
+        </a>
+        <!-- text -->
+        <h1 class="text-center py-3 font-semibold text-sm md:text-base md:py-4 lg:text-xl xl:text-2xl lg;py-5">
+          Silk Hijab
+        </h1>
+      </div>
+      </section>
+
+    <!-- Collections -->
+    <section class=" py-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-8">
+        <h1 class="text-4xl font-bold xl:text-6xl mb-12 text-center">
+          Collections
+        </h1>
+
+        <div class="grid grid-cols-1 gap-6 sm:gap-6 md:grid-cols-4 lg:grid-cols-4 lg:gap-24 xl:gap-36">
+          <!-- Accessories -->
+          <div class="relative flex flex-col items-center hover:scale-105">
+            <a href="accessories.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+              <img src="media\home page\Hijabs\3.png"
+                alt="Accessories" class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+            </a>
+            <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+              Accessories
+            </h1>
+          </div>
+
+          <!-- Abayas -->
+          <div class="relative flex flex-col items-center hover:scale-105">
+            <a href="abayas.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+              <img src="media\home page\Hijabs\4.PNG"
+                alt="Abayas" class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+            </a>
+            <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+              Abayas
+            </h1>
+          </div>
+
+          <!-- Bundles -->
+          <div class="relative flex flex-col items-center hover:scale-105">
+            <a href="bundles.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+              <img src="media\home page\Hijabs\1.png"
+                alt="Bundles" class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+            </a>
+            <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+              Bundles
+            </h1>
+          </div>
+
+          <!-- Hijab Watch Sets -->
+          <div class="relative flex flex-col items-center hover:scale-105">
+            <a href="bundles.html" class="max-w-[550px] shadow-sm shadow-gray-500  overflow-hidden">
+              <img src="actual images/hijab-bundles/cotton-candy.png"
+                alt="Watch" class="w-full h-auto object-cover rounded-md hover:opacity-90 transition" />
+            </a>
+            <h1 class="text-center py-3 font-semibold  text-xl md:py-4 xl:text-2xl lg:py-5 text-black">
+              Hijab Watch Sets
+            </h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- banner -->
+    <section>
+      <div id="banner" class="flex transition-transform duration-700 ease-in-out w-full pt-10">
+        <div class="flex-shrink-0 w-full flex items-center justify-center">
+          <img src="media\home page\Banner\banner.png" alt="Banner" class="w-full h-auto object-contain" />
+        </div>
+    </section>
+
+    <!-- Client Testimonial -->
+    <section class="text-gray-600 body-font">
+      <div class="container px-5 py-24 mx-auto">
+        <h1 class="text-3xl font-medium title-font text-gray-900 mb-12 text-center">Clients Testimonials</h1>
+        <div class="flex flex-wrap -m-4">
+          <!-- Testimonial 1 -->
+          <div class="p-4 md:w-1/2 w-full">
+            <div class="h-full bg-gray-100 p-8 rounded shadow-sm shadow-gray-300">
+              <p class="leading-relaxed mb-6">“Absolutely loved the fabric and packaging! The quality is unmatched.”</p>
+              <a class="inline-flex items-center">
+                <img alt="testimonial" src="https://dummyimage.com/106x106"
+                  class="w-12 h-12 rounded-full object-cover" />
+                <span class="flex-grow flex flex-col pl-4">
+                  <span class="title-font font-medium text-gray-900">Sara Ahmed</span>
+                  <span class="text-gray-500 text-sm">Customer</span>
+                </span>
+              </a>
+            </div>
+          </div>
+          <!-- Testimonial 2 -->
+          <div class="p-4 md:w-1/2 w-full">
+            <div class="h-full bg-gray-100 p-8 rounded shadow-sm shadow-gray-300">
+              <p class="leading-relaxed mb-6">“The material feels so premium and soft! The packaging was beautiful too truly worth every penny.”</p>
+              <a class="inline-flex items-center">
+                <img alt="testimonial" src="https://dummyimage.com/106x106"
+                  class="w-12 h-12 rounded-full object-cover" />
+                <span class="flex-grow flex flex-col pl-4">
+                  <span class="title-font font-medium text-gray-900">Nabiha Ali</span>
+                  <span class="text-gray-500 text-sm">Customer</span>
+                </span>
+              </a>
+            </div>
+          </div>
+          <!-- Testimonial 3 -->
+          <div class="p-4 md:w-1/2 w-full">
+            <div class="h-full bg-gray-100 p-8 rounded shadow-sm shadow-gray-300">
+              <p class="leading-relaxed mb-6">“Amazing quality and fast delivery! The fabric is exactly as shown, and the packaging made it feel like a gift.”</p>
+              <a class="inline-flex items-center">
+                <img alt="testimonial" src="https://dummyimage.com/106x106"
+                  class="w-12 h-12 rounded-full object-cover" />
+                <span class="flex-grow flex flex-col pl-4">
+                  <span class="title-font font-medium text-gray-900">Maryam Afzaal</span>
+                  <span class="text-gray-500 text-sm">Customer</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="p-4 md:w-1/2 w-full">
+            <div class="h-full bg-gray-100 p-8 rounded shadow-sm shadow-gray-300">
+              <p class="leading-relaxed mb-6">“The delivery was fast, and the hijabs were even better than I expected.”
+              </p>
+              <a class="inline-flex items-center">
+                <img alt="testimonial" src="https://dummyimage.com/107x107"
+                  class="w-12 h-12 rounded-full object-cover" />
+                <span class="flex-grow flex flex-col pl-4">
+                  <span class="title-font font-medium text-gray-900">Ayesha Khan</span>
+                  <span class="text-gray-500 text-sm">Customer</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualities Section -->
+    <section class="text-gray-600 body-font">
+      <div class="container px-5 py-24 mx-auto">
+        <div class="flex flex-wrap w-full mb-20 flex-col items-center text-center">
+          <h1 class="sm:text-3xl text-2xl font-medium title-font mb-2 text-gray-900">Why Choose Us</h1>
+          <p class="lg:w-1/2 w-full leading-relaxed text-gray-500">Our focus is on delivering premium quality hijabs
+            with
+            style, comfort, and sustainability in mind.</p>
+        </div>
+        <div class="flex flex-wrap -m-4">
+          <!-- Quality 1 -->
+          <div class="xl:w-1/3 md:w-1/2 p-4">
+            <div class="border border-gray-200 p-6 rounded-lg">
+              <div class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-indigo-100 text-black mb-4">
+                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  class="w-6 h-6" viewBox="0 0 24 24">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <h2 class="text-lg text-gray-900 font-medium title-font mb-2">Premium Fabric</h2>
+              <p class="leading-relaxed text-base">Crafted with care using soft, breathable, and durable materials.</p>
+            </div>
+          </div>
+
+          <!-- Quality 2 -->
+          <div class="xl:w-1/3 md:w-1/2 p-4">
+            <div class="border border-gray-200 p-6 rounded-lg">
+              <div class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-indigo-100 text-black mb-4">
+                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  class="w-6 h-6" viewBox="0 0 24 24">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"></path>
+                </svg>
+              </div>
+              <h2 class="text-lg text-gray-900 font-medium title-font mb-2">Elegant Designs</h2>
+              <p class="leading-relaxed text-base">A perfect balance of modesty, fashion, and cultural authenticity.</p>
+            </div>
+          </div>
+
+          <!-- Quality 3 -->
+          <div class="xl:w-1/3 md:w-1/2 p-4">
+            <div class="border border-gray-200 p-6 rounded-lg">
+              <div class="w-10 h-10 inline-flex items-center justify-center rounded-full bg-indigo-100 text-black mb-4">
+                <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  class="w-6 h-6" viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <h2 class="text-lg text-gray-900 font-medium title-font mb-2">Customer Satisfaction</h2>
+              <p class="leading-relaxed text-base">We ensure every product is quality-checked and beautifully packed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="footer"></div>
+
+  <script src="assets/js/mobile_menu.js"></script>
+  <script src="assets/js/slider.js"></script>
+  <script src="assets/js/cart_menu.js"></script>
+  <script src="assets/js/load_header.js"></script>
+  <script src="assets/js/load_footer.js"></script>
+</body>
+
+</html>

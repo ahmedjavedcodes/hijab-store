@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abayas</title>
+    <link rel="shortcut icon" href="media\home page\logo\logo.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+    * {
+        font-family: "Inter", sans-serif;
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    /* Mobile menu animation */
+    .slide-in {
+        transform: translateX(0%);
+        opacity: 1;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .slide-out {
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .mobile-menu {
+        display: block;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #f3f4f6;
+        color: #111827;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-menu:hover {
+        color: #6b7280;
+    }
+</style>
+
+<body class="bg-[#faf7f1]">
+    <div id="header"></div>
+
+    <main>
+        <!-- mobile menu -->
+        <aside id="sidebar"
+            class="mobile-featured-container fixed top-0 left-0 w-[300px] h-full bg-white border-r border-gray-300 p-4 space-y-6 transform -translate-x-full transition-transform duration-300 z-50">
+
+            <!-- Close Button -->
+            <button id="closeSidebar" class="absolute top-4 right-4 text-2xl font-bold text-gray-600">&times;</button>
+
+            <!-- ===== Availability ===== -->
+            <div>
+                <h2 class="font-bold text-sm flex justify-between items-center border-b border-gray-300 pb-1">
+                    AVAILABILITY
+                </h2>
+                <div class="mt-3 space-y-2">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                        <span>In Stock (204)</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                        <span>Out Of Stock (13)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ===== Price ===== -->
+            <div>
+                <h2 class="font-bold text-sm flex justify-between items-center border-b border-gray-300 pb-1">
+                    PRICE
+                </h2>
+
+                <!-- Range Slider -->
+                <div class="mt-4">
+                    <input id="minRange" type="range" min="0" max="1250" value="0" class="w-full accent-black" />
+                    <input id="maxRange" type="range" min="0" max="1250" value="1250"
+                        class="w-full accent-black -mt-2" />
+
+                    <div class="flex items-center justify-between mt-4 text-gray-700">
+                        <div class="flex items-center space-x-1">
+                            <span>Rs</span>
+                            <input id="minValue" type="number"
+                                class="w-20 border border-gray-300 rounded text-center py-1" value="0" />
+                        </div>
+                        <span>to</span>
+                        <div class="flex items-center space-x-1">
+                            <span>Rs</span>
+                            <input id="maxValue" type="number"
+                                class="w-20 border border-gray-300 rounded text-center py-1" value="1250" />
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-black text-white font-semibold mt-4 py-2 rounded hover:bg-gray-800">
+                        APPLY
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== Featured Products ===== -->
+            <div>
+                <h2 class="font-bold text-base flex justify-between items-center border-b border-gray-300 pb-1">
+                    FEATURED PRODUCTS
+                </h2>
+
+                <!-- Product Card -->
+                <div class="relative mt-4">
+                    <div class="relative">
+                        <img src="media/home page/Best Seller/1.png" alt="Pink Silk"
+                            class="w-full h-auto rounded-md transition-opacity duration-300" id="productImage" />
+
+                        <span
+                            class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-28%</span>
+                        <span
+                            class="absolute top-2 left-16 bg-gray-200 text-gray-700 text-xs font-semibold px-2 py-1 rounded">Sold
+                            Out</span>
+
+                        <!-- Arrows -->
+                        <button class="absolute top-1/2 left-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                            id="prevBtnMobile">&#10094;</button>
+                        <button class="absolute top-1/2 right-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                            id="nextBtnMobile">&#10095;</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="text-gray-700 text-sm font-semibold tracking-wide">Hijab Gallery</p>
+                        <p class="font-semibold text-gray-900 mt-1">Sheen Luxury Silk - PINK PEACH</p>
+                        <p class="mt-1 text-gray-700">
+                            <span class="line-through text-gray-500">Rs.1,250.00</span>
+                            <span class="text-red-500 font-semibold ml-1">Rs.899.00</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <section>
+            <section class="flex justify-center items-start gap-10 px-10 py-10">
+                <!-- section left -->
+                <section class="hidden xl:flex">
+                    <!-- web Sidebar Container -->
+                    <aside class="xl:w-[350px] border border-gray-300 rounded-md p-4 space-y-6 web-featured-container">
+
+                        <!-- Availability -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                AVAILABILITY
+                            </h2>
+                            <div class="mt-3 space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                                    <span>In Stock (204)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                                    <span>Out Of Stock (13)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                PRICE
+                            </h2>
+
+                            <!-- Range Slider -->
+                            <div class="mt-4">
+                                <input id="minRangeWeb" type="range" min="0" max="1250" value="0"
+                                    class="w-full accent-black" />
+                                <input id="maxRangeWeb" type="range" min="0" max="1250" value="1250"
+                                    class="w-full accent-black -mt-2" />
+
+                                <div class="flex items-center justify-between mt-4 text-gray-700">
+                                    <div class="flex items-center space-x-1">
+                                        <span>Rs</span>
+                                        <input id="minValueWeb" type="number"
+                                            class="w-20 border border-gray-300 rounded text-center py-1" value="0" />
+                                    </div>
+                                    <span>to</span>
+                                    <div class="flex items-center space-x-1">
+                                        <span>Rs</span>
+                                        <input id="maxValueWeb" type="number"
+                                            class="w-20 border border-gray-300 rounded text-center py-1" value="1250" />
+                                    </div>
+                                </div>
+
+                                <button
+                                    class="w-full bg-black text-white font-semibold mt-4 py-2 rounded hover:bg-gray-800">
+                                    APPLY
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Featured Products -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                FEATURED PRODUCTS
+                            </h2>
+
+                            <!-- Product Card -->
+                            <div class="relative mt-4">
+                                <div class="relative">
+                                    <img src="media\home page\Best Seller\1.png" alt="Pink Silk"
+                                        class="w-full h-auto rounded-md" id="productImageWeb" />
+
+                                    <span
+                                        class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-28%</span>
+                                    <span
+                                        class="absolute top-2 left-16 bg-gray-200 text-gray-700 text-xs font-semibold px-2 py-1 rounded">Sold
+                                        Out</span>
+
+                                    <!-- Arrows -->
+                                    <button
+                                        class="absolute top-1/2 left-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                                        id="prevBtnWeb">&#10094;</button>
+                                    <button
+                                        class="absolute top-1/2 right-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                                        id="nextBtnWeb">&#10095;</button>
+                                </div>
+
+                                <div class="text-center mt-3">
+                                    <p class="text-gray-700 text-sm font-semibold tracking-wide">Hijab Gallery</p>
+                                    <p class="font-semibold text-gray-900 mt-1">Sheen Luxury Silk - PINK PEACH</p>
+                                    <p class="mt-1 text-gray-700">
+                                        <span class="line-through text-gray-500">Rs.1,250.00</span>
+                                        <span class="text-red-500 font-semibold ml-1">Rs.899.00</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                </section>
+
+                <!-- section right  -->
+
+                <section class="w-full border-none xl:max-w-6xl xl:border-2 xl:border-gray-300 xl:rounded-md xl:p-4">
+
+                    <!-- Title -->
+
+                    <h1 class="text-3xl font-semibold md:text-4xl xl:text-6xl mb-4 md:mb-6 lg:mb-8">
+                        Abayas
+                    </h1>
+                    <hr class="w-full my-4 ">
+
+                    <!-- filter -->
+                    <button
+                        class="flex text-base font-semibold gap-2 items-center border-[1px] border-gray-500 w-24 px-2 mb-5 xl:hidden"
+                        id="filter">
+                        <h4 class="text-base">
+                            Filter
+                        </h4>
+                        <span class="text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-list-filter-icon lucide-list-filter">
+                                <path d="M2 5h20" />
+                                <path d="M6 12h12" />
+                                <path d="M9 19h6" />
+                            </svg>
+                        </span>
+                    </button>
+                    <!-- Content Sections -->
+                    <!-- Bundles Section -->
+
+                    <section id="bundles" class="tab-content ">
+
+                        <!-- Shop Section -->
+                        <section class="grid sm:grid-cols-2 items-center gap-x-6 md:grid-cols-3 md:gap-x-5">
+                            <!-- Abaya -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Hijab Bundles - Autumn Spice', 6000, 'actual images/abayas/1.jpg'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/abayas/1.jpg"
+                                            alt="Georgette Hijab - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Abaya - Black Three Layer 
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 8500</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 6000</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Hijab Bundles - Autumn Spice', 6000, 'actual images/abayas/1.jpg')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Blue Moon -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Hijab Bundles - Blue Moon', 3600, 'actual images/hijab-bundles/blue-moon.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijab-bundles/blue-moon.png"
+                                            alt="Georgette Hijab - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Hijab Bundles - Blue Moon
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 4200</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 3600</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Hijab Bundles - Blue Moon', 3600, 'actual images/hijab-bundles/blue-moon.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+
+                             <!-- Coffee House -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Hijab Bundles - Coffee House', 3600, 'actual images/hijab-bundles/coffee-house.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijab-bundles/coffee-house.png"
+                                            alt="Georgette Hijab - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Hijab Bundles - Coffee House
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 4100</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 3600</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Hijab Bundles - Coffee House', 3600, 'actual images/hijab-bundles/coffee-house.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+
+                        </section>
+                    </section>
+
+                </section>
+            </section>
+    </main>
+    <div id="footer"></div>
+    <script src="assets/js/slider.js"></script>
+    <script src="assets/js/load_header.js"></script>
+    <script src="assets/js/load_footer.js"></script>
+
+    <script src="assets/js/hijab_tabs.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hijabs</title>
+    <link rel="shortcut icon" href="media\home page\logo\logo.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+    * {
+        font-family: "Inter", sans-serif;
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    /* Mobile menu animation */
+    .slide-in {
+        transform: translateX(0%);
+        opacity: 1;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .slide-out {
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .mobile-menu {
+        display: block;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #f3f4f6;
+        color: #111827;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-menu:hover {
+        color: #6b7280;
+    }
+</style>
+
+<body class="text-gray-800">
+  <div id="header"></div>
+  <main class="max-w-7xl mx-auto px-6 py-10">
+    <h1 class="text-3xl font-bold mb-10 text-gray-900">Shopping Cart</h1>
+
+    <div id="cart-page-content">
+      <!-- Items will be injected dynamically -->
+    </div>
+  </main>
+
+  <script src="assets/js/load_header.js"></script>
+  <script src="assets/js/cart_page.js"></script>
+</body>
+</html>

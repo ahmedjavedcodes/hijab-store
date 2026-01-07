@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barakah — Responsive Landing</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { font-family: "Inter", sans-serif; }
+
+    /* small helpers for animation states */
+    .fade-slide {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-slide.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* mobile menu slide */
+    .menu-hidden { transform: translateX(110%); opacity: 0; }
+    .menu-shown { transform: translateX(0%); opacity: 1; }
+    .menu-transition { transition: transform 0.35s ease, opacity 0.35s ease; }
+
+    /* small visual fix for hero slider images to keep aspect */
+    .hero-slide img { width: 100%; height: auto; object-fit: contain; }
+
+    /* product card hover */
+    .card-zoom { transform: translateY(0); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .card-zoom:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.08); }
+
+    /* hide scrollbar for horizontal carousels on modern browsers */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="border-b border-gray-200 sticky top-0 bg-white z-50">
+    <nav
+      class="flex justify-between items-center px-4 sm:px-8 sm:h-20 md:px-12 lg:px-20 py-3 h-24 mx-auto max-w-[1440px]">
+
+      <!-- Logo (Left) -->
+      <div class="flex items-center md:py-2">
+        <img src="images/home page images/logo.png" alt="Logo" class="w-20 h-20 object-contain" />
+      </div>
+
+      <!-- Desktop menu -->
+      <ul class="hidden xl:flex items-center space-x-6 text-gray-800 text-sm font-medium">
+        <li><a href="#" class="hover:text-gray-600">Home</a></li>
+        <li><a href="#" class="hover:text-gray-600">New Arrival</a></li>
+        <li><a href="#" class="hover:text-gray-600">Hijabs</a></li>
+        <li><a href="#" class="hover:text-gray-600">Accessories</a></li>
+        <li><a href="#" class="hover:text-gray-600">Caps</a></li>
+        <li><a href="#" class="hover:text-gray-600">Namaz Chaddar</a></li>
+        <li><a href="#" class="hover:text-gray-600">Bundles</a></li>
+        <li><a href="#" class="hover:text-gray-600">Niqabi Set</a></li>
+        <li><a href="#" class="hover:text-gray-600">Contact</a></li>
+      </ul>
+
+      <!-- Right Icons -->
+      <div class="flex items-center space-x-6 text-gray-700">
+        <!-- Cart -->
+        <div class="flex items-center gap-1 cursor-pointer hover:text-gray-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m10-9l2 9m-6-9v9" />
+          </svg>
+          <span class="text-sm font-medium">Cart</span>
+          <span id="cart-items" class="text-xs text-gray-500">(0)</span>
+        </div>
+
+        <!-- User -->
+        <button aria-label="Account" class="p-1 hover:text-gray-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 cursor-pointer" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="5" />
+            <path d="M20 21a8 8 0 0 0-16 0" />
+          </svg>
+        </button>
+
+        <!-- Wishlist (hidden on small screens) -->
+        <button aria-label="Wishlist" class="hidden md:block p-1 hover:text-gray-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 cursor-pointer" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 10-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+          </svg>
+        </button>
+
+        <!-- Hamburger (only visible below xl) -->
+        <button id="hamburger" class="block xl:hidden focus:outline-none" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+      class="fixed top-0 right-0 w-72 max-w-[85vw] h-full bg-white text-black text-sm p-6 shadow-xl transform menu-hidden menu-transition z-50"
+      aria-hidden="true">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-lg font-semibold">Menu</h2>
+        <button id="closeMenu" class="focus:outline-none" aria-label="Close menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col space-y-3">
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Home</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">New Arrival</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Accessories</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Hijabs</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Caps</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Namaz Chaddar</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Hijab Bundles</a>
+        <a href="#" class="mobile-menu py-2 border-b border-gray-100">Hijab Niqabi Set</a>
+        <a href="#" class="mobile-menu py-2">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="overflow-x-hidden">
+
+    <!-- HERO SLIDER -->
+    <section class="relative overflow-hidden w-full">
+      <div id="slider" class="flex transition-transform duration-700 ease-in-out w-full">
+        <!-- slide 1 -->
+        <div class="flex-shrink-0 w-full hero-slide flex items-center justify-center bg-gray-50">
+          <img src="images/home page images/slide_image1.png" alt="Slide 1" class="max-h-[520px] object-contain" />
+        </div>
+        <!-- slide 2 -->
+        <div class="flex-shrink-0 w-full hero-slide flex items-center justify-center bg-white">
+          <img src="images/home page images/slide_image2.png" alt="Slide 2" class="max-h-[520px] object-contain" />
+        </div>
+        <!-- slide 3 -->
+        <div class="flex-shrink-0 w-full hero-slide flex items-center justify-center bg-gray-50">
+          <img src="images/home page images/slide_image3.png" alt="Slide 3" class="max-h-[520px] object-contain" />
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button id="prev" aria-label="Previous slide"
+        class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/85 hover:bg-white text-black p-2 rounded-full shadow-md">
+        &#10094;
+      </button>
+      <button id="next" aria-label="Next slide"
+        class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/85 hover:bg-white text-black p-2 rounded-full shadow-md">
+        &#10095;
+      </button>
+
+      <!-- dots -->
+      <div id="dots" class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-2"></div>
+    </section>
+
+    <!-- Woman Unique Style header -->
+    <section class="flex justify-between items-center px-4 py-6 md:py-8 max-w-[1200px] mx-auto">
+      <h2 class="text-lg md:text-xl font-semibold">Woman Unique Style</h2>
+      <a href="new_arrivals.html"
+        class="flex items-center text-xs md:text-sm font-medium border border-gray-700/80 px-3 py-2 rounded-md hover:bg-gray-50">
+        <span class="mr-2">Shop Now</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Categories grid (horizontal on small viewport similar to your original layout) -->
+    <section class="px-4 md:px-8 max-w-[1200px] mx-auto mb-10">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <!-- card 1 -->
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 1.png" alt="Ombre Hijab" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Ombre
+            Hijab</h3>
+        </div>
+
+        <!-- placeholder cards (you can duplicate/replace) -->
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 2.png" alt="Card 2" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Kaftan</h3>
+        </div>
+
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 3.png" alt="Card 3" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Abaya</h3>
+        </div>
+
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 4.png" alt="Card 4" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Hijab & Scarf</h3>
+        </div>
+
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 5.png" alt="Card 5" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Tunics</h3>
+        </div>
+
+        <div class="relative overflow-hidden rounded-md bg-white card-zoom fade-slide">
+          <div class="w-full h-[200px] md:h-[220px] flex items-center justify-center">
+            <img src="images/home page images/grid image 6.png" alt="Card 6" class="object-contain max-h-full" />
+          </div>
+          <h3 class="absolute bottom-3 left-3 right-3 bg-white/90 text-center text-sm font-semibold py-2 rounded-md">Bundles</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- About + Stats -->
+    <section class="px-4 md:px-8 max-w-[1200px] mx-auto mb-12 grid md:grid-cols-2 gap-8 items-center fade-slide">
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Barakah — Modern Modest Fashion</h3>
+        <p class="text-gray-600">Barakah blends tradition and modern design into high-quality pieces for everyday and special occasions. Thoughtful cuts, breathable fabrics, and accessible styling—crafted with care.</p>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold">10,000+</div>
+        <div class="text-sm text-gray-500">Happy Customers Worldwide</div>
+        <a href="#" class="mt-4 inline-block border border-gray-700 px-4 py-2 rounded-md hover:bg-gray-800 hover:text-white transition">Contact Us</a>
+      </div>
+    </section>
+
+    <!-- Best Seller Carousel -->
+    <section class="px-4 md:px-8 max-w-[1200px] mx-auto mb-16">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-2xl font-semibold">Best Seller Products</h3>
+        <div class="flex gap-2">
+          <button id="bs-prev" class="p-2 bg-white border rounded shadow-sm hover:bg-gray-50" aria-label="Prev">‹</button>
+          <button id="bs-next" class="p-2 bg-white border rounded shadow-sm hover:bg-gray-50" aria-label="Next">›</button>
+        </div>
+      </div>
+
+      <div id="bestSellers" class="flex gap-4 overflow-x-auto no-scrollbar pb-3">
+        <!-- best seller card -->
+        <article class="min-w-[200px] sm:min-w-[220px] md:min-w-[240px] bg-white rounded-md p-3 card-zoom fade-slide">
+          <div class="w-full h-[200px] flex items-center justify-center overflow-hidden">
+            <img src="images/home page images/best1.png" alt="Nura Scarf" class="object-contain max-h-full" />
+          </div>
+          <h4 class="mt-3 font-semibold">Nura Scarf</h4>
+          <p class="text-sm text-gray-500">Soft, lightweight—perfect for daily wear.</p>
+        </article>
+
+        <article class="min-w-[200px] sm:min-w-[220px] md:min-w-[240px] bg-white rounded-md p-3 card-zoom fade-slide">
+          <div class="w-full h-[200px] flex items-center justify-center overflow-hidden">
+            <img src="images/home page images/best2.png" alt="Zahra Abaya" class="object-contain max-h-full" />
+          </div>
+          <h4 class="mt-3 font-semibold">Zahra Abaya</h4>
+          <p class="text-sm text-gray-500">Elegant full-length modest dress.</p>
+        </article>
+
+        <article class="min-w-[200px] sm:min-w-[220px] md:min-w-[240px] bg-white rounded-md p-3 card-zoom fade-slide">
+          <div class="w-full h-[200px] flex items-center justify-center overflow-hidden">
+            <img src="images/home page images/best3.png" alt="Afiya Hijab" class="object-contain max-h-full" />
+          </div>
+          <h4 class="mt-3 font-semibold">Afiya Hijab</h4>
+          <p class="text-sm text-gray-500">Breathable fabric for comfort.</p>
+        </article>
+
+        <article class="min-w-[200px] sm:min-w-[220px] md:min-w-[240px] bg-white rounded-md p-3 card-zoom fade-slide">
+          <div class="w-full h-[200px] flex items-center justify-center overflow-hidden">
+            <img src="images/home page images/best4.png" alt="Leila Tunic" class="object-contain max-h-full" />
+          </div>
+          <h4 class="mt-3 font-semibold">Leila Tunic</h4>
+          <p class="text-sm text-gray-500">Effortless modern style.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Discount Banner -->
+    <section class="relative my-8">
+      <img src="images/home page images/discount_banner.png" alt="Discount" class="w-full h-[280px] object-cover" />
+      <div class="absolute inset-0 flex flex-col justify-center items-center text-white bg-black/30 px-4 text-center">
+        <h3 class="text-3xl font-semibold mb-2">Start Your Style Story with Us</h3>
+        <p class="mb-4">Enjoy 10% off your first purchase with code <strong>FIRST10</strong></p>
+        <a href="#" class="bg-white text-gray-900 px-5 py-2 rounded-lg hover:bg-gray-200 transition">Use Code</a>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="bg-gray-900 text-white py-12 px-4">
+      <div class="max-w-[900px] mx-auto text-center fade-slide">
+        <h3 class="text-2xl font-semibold mb-4">Subscribe</h3>
+        <form id="subscribeForm" class="max-w-xl mx-auto flex items-center gap-0">
+          <input id="emailInput" type="email" placeholder="Enter your email"
+            class="flex-grow px-4 py-3 rounded-l-md text-gray-900" required />
+          <button type="submit" class="bg-white text-gray-900 px-6 py-3 rounded-r-md font-semibold hover:bg-gray-200 transition">→</button>
+        </form>
+        <p id="subMsg" class="mt-3 text-sm text-gray-300 hidden"></p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-12 px-6 md:px-12">
+      <div class="grid md:grid-cols-3 gap-8 mb-8 max-w-[1200px] mx-auto">
+        <div>
+          <h4 class="text-white mb-4 font-semibold">Shop</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#">New Arrival</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Kids</a></li>
+            <li><a href="#">Fragrances</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white mb-4 font-semibold">About Us</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Customer</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>123 Barakah St, Modesty Plaza<br>Cityville, 12345<br>Phone: +123 4567 890<br>Email: info@barakah.com</p>
+          <div class="flex space-x-4 mt-4">
+            <a href="#" class="hover:text-white">Instagram</a>
+            <a href="#" class="hover:text-white">Twitter</a>
+            <a href="#" class="hover:text-white">Facebook</a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-xs border-t border-gray-700 pt-4 max-w-[1200px] mx-auto">© 2025 Barakah. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script>
+    /* ========== MOBILE MENU ========== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function openMenu() {
+      mobileMenu.classList.remove('menu-hidden');
+      mobileMenu.classList.add('menu-shown');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+    }
+    function hideMenu() {
+      mobileMenu.classList.remove('menu-shown');
+      mobileMenu.classList.add('menu-hidden');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    hamburger.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', hideMenu);
+
+    // close menu on outside click (optional)
+    window.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+        hideMenu();
+      }
+    });
+
+    /* ========== HERO SLIDER (auto + controls + touch) ========== */
+    (function () {
+      const slider = document.getElementById('slider');
+      const slides = slider.children;
+      const total = slides.length;
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const dotsContainer = document.getElementById('dots');
+      let idx = 0, autoplay = true, autoplayMs = 4500, autoplayHandle = null;
+
+      // build dots
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('button');
+        d.className = 'w-2 h-2 rounded-full bg-white/60';
+        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        d.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(d);
+      }
+      const dots = dotsContainer.children;
+
+      function update() {
+        slider.style.transform = `translateX(-${idx * 100}%)`;
+        // update dots
+        for (let i = 0; i < dots.length; i++) dots[i].style.opacity = i === idx ? '1' : '0.6';
+      }
+
+      function goTo(i) {
+        idx = (i + total) % total;
+        update();
+        resetAutoplay();
+      }
+
+      prev.addEventListener('click', () => goTo(idx - 1));
+      next.addEventListener('click', () => goTo(idx + 1));
+
+      // touch support
+      let startX = 0, endX = 0;
+      slider.addEventListener('touchstart', (e) => startX = e.touches[0].clientX);
+      slider.addEventListener('touchmove', (e) => endX = e.touches[0].clientX);
+      slider.addEventListener('touchend', () => {
+        if (startX - endX > 40) goTo(idx + 1);
+        else if (endX - startX > 40) goTo(idx - 1);
+      });
+
+      function startAutoplay() {
+        if (!autoplay) return;
+        autoplayHandle = setInterval(() => goTo(idx + 1), autoplayMs);
+      }
+      function stopAutoplay() {
+        if (autoplayHandle) { clearInterval(autoplayHandle); autoplayHandle = null; }
+      }
+      function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+      }
+
+      // start
+      update();
+      startAutoplay();
+
+      // pause autoplay on pointer enter
+      slider.addEventListener('mouseenter', stopAutoplay);
+      slider.addEventListener('mouseleave', startAutoplay);
+    })();
+
+    /* ========== BEST SELLERS SCROLL CONTROLS ========== */
+    (function () {
+      const container = document.getElementById('bestSellers');
+      const prev = document.getElementById('bs-prev');
+      const next = document.getElementById('bs-next');
+
+      prev.addEventListener('click', () => {
+        container.scrollBy({ left: -260, behavior: 'smooth' });
+      });
+      next.addEventListener('click', () => {
+        container.scrollBy({ left: 260, behavior: 'smooth' });
+      });
+    })();
+
+    /* ========== SUBSCRIBE FORM (simple UX) ========== */
+    (function () {
+      const form = document.getElementById('subscribeForm');
+      const emailInput = document.getElementById('emailInput');
+      const subMsg = document.getElementById('subMsg');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email || !email.includes('@')) {
+          subMsg.textContent = 'Please enter a valid email address.';
+          subMsg.classList.remove('text-gray-300');
+          subMsg.classList.add('text-rose-400');
+          subMsg.classList.remove('hidden');
+          return;
+        }
+        subMsg.textContent = 'Thanks! You are subscribed.';
+        subMsg.classList.remove('text-rose-400');
+        subMsg.classList.add('text-green-400');
+        subMsg.classList.remove('hidden');
+        emailInput.value = '';
+      });
+    })();
+
+    /* ========== SCROLL ANIMATIONS (IntersectionObserver) ========== */
+    (function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll('.fade-slide').forEach(el => observer.observe(el));
+      // also observe hero controls/dots to fade in subtlely
+      document.querySelectorAll('#prev, #next, #dots').forEach(el => el.classList.add('fade-slide'), observer.observe(document.querySelector('#prev')));
+    })();
+
+    /* ========== SMALL SAFETY: ensure images exist (optional) ========== */
+    // If any image missing in dev, they fall back gracefully (browser default).
+  </script>
+
+</body>
+</html>
+
+
+
+
+<section class="flex justify-between px-2 items-center h-20 md:px-4 py- lg:px-6 lg:py-4">
+        <!-- heading -->
+        <div>
+            <h1 class="text-lg font-semibold  md:text-4xl  ">
+                Woman Unique Style
+            </h1>
+        </div>
+        <!-- button -->
+        <div
+            class="text-sm font-semibold bg-white border-gray-400 border-2 px-2 py-1 md:text-base  md:px-3 md:py-1 lg:px-4 lg:py-3">
+            <a href="new_arrivals.html" class="flex items-center justify-between h-5 gap-2">
+                Shop Now
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-arrow-right-icon lucide-arrow-right">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>

@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hijabs</title>
+    <link rel="shortcut icon" href="media\home page\logo\logo.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+    * {
+        font-family: "Inter", sans-serif;
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    /* Mobile menu animation */
+    .slide-in {
+        transform: translateX(0%);
+        opacity: 1;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .slide-out {
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .mobile-menu {
+        display: block;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #f3f4f6;
+        color: #111827;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-menu:hover {
+        color: #6b7280;
+    }
+</style>
+
+<body class="bg-[#faf7f1]">
+    <div id="header"></div>
+
+    <main>
+        <!-- mobile menu -->
+        <aside id="sidebar"
+            class="mobile-featured-container fixed top-0 left-0 w-[300px] h-full bg-white border-r border-gray-300 p-4 space-y-6 transform -translate-x-full transition-transform duration-300 z-50">
+
+            <!-- Close Button -->
+            <button id="closeSidebar" class="absolute top-4 right-4 text-2xl font-bold text-gray-600">&times;</button>
+
+            <!-- ===== Availability ===== -->
+            <div>
+                <h2 class="font-bold text-sm flex justify-between items-center border-b border-gray-300 pb-1">
+                    AVAILABILITY
+                </h2>
+                <div class="mt-3 space-y-2">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                        <span>In Stock (204)</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                        <span>Out Of Stock (13)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ===== Price ===== -->
+            <div>
+                <h2 class="font-bold text-sm flex justify-between items-center border-b border-gray-300 pb-1">
+                    PRICE
+                </h2>
+
+                <!-- Range Slider -->
+                <div class="mt-4">
+                    <input id="minRange" type="range" min="0" max="1250" value="0" class="w-full accent-black" />
+                    <input id="maxRange" type="range" min="0" max="1250" value="1250"
+                        class="w-full accent-black -mt-2" />
+
+                    <div class="flex items-center justify-between mt-4 text-gray-700">
+                        <div class="flex items-center space-x-1">
+                            <span>Rs</span>
+                            <input id="minValue" type="number"
+                                class="w-20 border border-gray-300 rounded text-center py-1" value="0" />
+                        </div>
+                        <span>to</span>
+                        <div class="flex items-center space-x-1">
+                            <span>Rs</span>
+                            <input id="maxValue" type="number"
+                                class="w-20 border border-gray-300 rounded text-center py-1" value="1250" />
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-black text-white font-semibold mt-4 py-2 rounded hover:bg-gray-800">
+                        APPLY
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== Featured Products ===== -->
+            <div>
+                <h2 class="font-bold text-base flex justify-between items-center border-b border-gray-300 pb-1">
+                    FEATURED PRODUCTS
+                </h2>
+
+                <!-- Product Card -->
+                <div class="relative mt-4">
+                    <div class="relative">
+                        <img src="media/home page/Best Seller/1.png" alt="Pink Silk"
+                            class="w-full h-auto rounded-md transition-opacity duration-300" id="productImage" />
+
+                        <span
+                            class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-28%</span>
+                        <span
+                            class="absolute top-2 left-16 bg-gray-200 text-gray-700 text-xs font-semibold px-2 py-1 rounded">Sold
+                            Out</span>
+
+                        <!-- Arrows -->
+                        <button class="absolute top-1/2 left-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                            id="prevBtnMobile">&#10094;</button>
+                        <button class="absolute top-1/2 right-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                            id="nextBtnMobile">&#10095;</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <p class="text-gray-700 text-sm font-semibold tracking-wide">Hijab Gallery</p>
+                        <p class="font-semibold text-gray-900 mt-1">Sheen Luxury Silk - PINK PEACH</p>
+                        <p class="mt-1 text-gray-700">
+                            <span class="line-through text-gray-500">Rs.1,250.00</span>
+                            <span class="text-red-500 font-semibold ml-1">Rs.899.00</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <section>
+            <section class="flex justify-center items-start gap-10 px-10 py-10">
+                <!-- section left -->
+                <section class="hidden xl:flex">
+                    <!-- web Sidebar Container -->
+                    <aside class="xl:w-[350px] border border-gray-300 rounded-md p-4 space-y-6 web-featured-container">
+
+                        <!-- Availability -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                AVAILABILITY
+                            </h2>
+                            <div class="mt-3 space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                                    <span>In Stock (204)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-black border-gray-400 rounded focus:ring-black">
+                                    <span>Out Of Stock (13)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                PRICE
+                            </h2>
+
+                            <!-- Range Slider -->
+                            <div class="mt-4">
+                                <input id="minRangeWeb" type="range" min="0" max="1250" value="0"
+                                    class="w-full accent-black" />
+                                <input id="maxRangeWeb" type="range" min="0" max="1250" value="1250"
+                                    class="w-full accent-black -mt-2" />
+
+                                <div class="flex items-center justify-between mt-4 text-gray-700">
+                                    <div class="flex items-center space-x-1">
+                                        <span>Rs</span>
+                                        <input id="minValueWeb" type="number"
+                                            class="w-20 border border-gray-300 rounded text-center py-1" value="0" />
+                                    </div>
+                                    <span>to</span>
+                                    <div class="flex items-center space-x-1">
+                                        <span>Rs</span>
+                                        <input id="maxValueWeb" type="number"
+                                            class="w-20 border border-gray-300 rounded text-center py-1" value="1250" />
+                                    </div>
+                                </div>
+
+                                <button
+                                    class="w-full bg-black text-white font-semibold mt-4 py-2 rounded hover:bg-gray-800">
+                                    APPLY
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Featured Products -->
+                        <div>
+                            <h2
+                                class="font-bold text-lg flex justify-between items-center border-b border-gray-300 pb-1">
+                                FEATURED PRODUCTS
+                            </h2>
+
+                            <!-- Product Card -->
+                            <div class="relative mt-4">
+                                <div class="relative">
+                                    <img src="media\home page\Best Seller\1.png" alt="Pink Silk"
+                                        class="w-full h-auto rounded-md" id="productImageWeb" />
+
+                                    <span
+                                        class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-28%</span>
+                                    <span
+                                        class="absolute top-2 left-16 bg-gray-200 text-gray-700 text-xs font-semibold px-2 py-1 rounded">Sold
+                                        Out</span>
+
+                                    <!-- Arrows -->
+                                    <button
+                                        class="absolute top-1/2 left-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                                        id="prevBtnWeb">&#10094;</button>
+                                    <button
+                                        class="absolute top-1/2 right-0 -translate-y-1/2 bg-white p-1 rounded-full shadow"
+                                        id="nextBtnWeb">&#10095;</button>
+                                </div>
+
+                                <div class="text-center mt-3">
+                                    <p class="text-gray-700 text-sm font-semibold tracking-wide">Hijab Gallery</p>
+                                    <p class="font-semibold text-gray-900 mt-1">Sheen Luxury Silk - PINK PEACH</p>
+                                    <p class="mt-1 text-gray-700">
+                                        <span class="line-through text-gray-500">Rs.1,250.00</span>
+                                        <span class="text-red-500 font-semibold ml-1">Rs.899.00</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                </section>
+
+                <!-- section right  -->
+
+                <section class="w-full border-none xl:max-w-6xl xl:border-2 xl:border-gray-300 xl:rounded-md xl:p-4">
+
+                    <!-- Title -->
+
+                    <h1 class="text-3xl font-semibold md:text-4xl xl:text-6xl mb-4 md:mb-6 lg:mb-8">
+                        Hijabs
+                    </h1>
+
+                    <!-- Tabs -->
+                    <div
+                        class="text-[10px] grid grid-cols-2 items-center px-2 gap-3 sm:text-xs md:grid-cols-2 xl:grid-cols-4 md:text-sm lg:text-lg text-nowrap ">
+                        <button
+                            class="tab-btn bg-pink-500 text-white py-1 px-1 font-semibold rounded-sm md:px-2 lg:px-4 lg:text-lg text-center"
+                            data-target="georgette">Georgette</button>
+                        <button
+                            class="tab-btn bg-slate-300 py-1 px-1 font-semibold rounded-sm md:px-2 lg:px-4 lg:text-lg text-center"
+                            data-target="viscose">Viscose</button>
+                        <button
+                            class="tab-btn bg-slate-300 py-1 px-1 font-semibold rounded-sm md:px-2 lg:px-4 lg:text-lg text-center"
+                            data-target="premium-georgette">Premium Georgette</button>
+                        <button
+                            class="tab-btn bg-slate-300 py-1 px-1/2 font-semibold rounded-sm md:px-2 lg:px-4 lg:text-lg text-center"
+                            data-target="silk">Silk</button>
+                    </div>
+
+                    <hr class="w-full my-4 ">
+
+                    <!-- filter -->
+                    <button
+                        class="flex text-base font-semibold gap-2 items-center border-[1px] border-gray-500 w-24 px-2 mb-5 xl:hidden"
+                        id="filter">
+                        <h4 class="text-base">
+                            Filter
+                        </h4>
+                        <span class="text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-list-filter-icon lucide-list-filter">
+                                <path d="M2 5h20" />
+                                <path d="M6 12h12" />
+                                <path d="M9 19h6" />
+                            </svg>
+                        </span>
+                    </button>
+
+
+                    <!-- Content Sections -->
+
+                    <!-- Georgette -->
+                    <section id="georgette" class="tab-content ">
+                        <!-- Title -->
+                        <h1 class="text-2xl font-medium md:text-4xl mb-4 md:mb-6 lg:mb-8 my-5">
+                            Plain Georgette Hijab
+                        </h1>
+                        <!-- Shop Section -->
+                        <section class="grid sm:grid-cols-2 items-center gap-x-6 md:grid-cols-3 md:gap-x-5">
+                            <!-- black -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Black', 550, 'actual images/hijabs-georgette/black-georgette.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/black-georgette.png"
+                                            alt="Georgette Hijab - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Black
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Black', 550, 'actual images/hijabs-georgette/black-georgette.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Blush -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Blush', 550, 'actual images/hijabs-georgette/blush-georgette.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/blush-georgette.png"
+                                            alt="Georgette Hijab - Blush"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Blush
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Blush', 550, 'actual images/hijabs-georgette/blush-georgette.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- 2 -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Cream', 550, 'actual images/hijabs-georgette/creamy-peach-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/creamy-peach-georgette-hijab.png"
+                                            alt="Georgette Hijab - Cream"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Creamy Peach
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Cream', 550, 'actual images/hijabs-georgette/creamy-peach-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Golden Beige -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Golden', 550, 'actual images/hijabs-georgette/golden-Beige-georgette.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/golden-Beige-georgette.png"
+                                            alt="Georgette Hijab - Golden"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Golden Beige
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Golden', 550, 'actual images/hijabs-georgette/golden-Beige-georgette.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Henna -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Henna', 550, 'actual images/hijabs-georgette/henna-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/henna-georgette-hijab.png"
+                                            alt="Georgette Hijab - Henna"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Henna
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Henna', 550, 'actual images/hijabs-georgette/henna-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Ivory  -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Ivory', 550, 'actual images/hijabs-georgette/ivory-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/ivory-georgette-hijab.png"
+                                            alt="Georgette Hijab - Ivory"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Ivory
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Ivory', 550, 'actual images/hijabs-georgette/ivory-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Khaki -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Khaki', 550, 'actual images/hijabs-georgette/khaki-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/khaki-georgette-hijab.png"
+                                            alt="Georgette Hijab - Khaki"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Khaki
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Khaki', 550, 'actual images/hijabs-georgette/khaki-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Maroon-georgette -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Maroon', 550, 'actual images/hijabs-georgette/Maroon-georgette.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/Maroon-georgette.png"
+                                            alt="Georgette Hijab - Maroon"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Maroon
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Maroon', 550, 'actual images/hijabs-georgette/Maroon-georgette.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Mint -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Mint', 550, 'actual images/hijabs-georgette/mint-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/mint-georgette-hijab.png"
+                                            alt="Georgette Hijab - Mint"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Mint
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Mint', 550, 'actual images/hijabs-georgette/mint-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Navy Blue -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Navy Blue', 550, 'actual images/hijabs-georgette/navy-blue-georgette.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/navy-blue-georgette.png"
+                                            alt="Georgette Hijab - Navy Blue"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Navy Blue
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Navy Blue', 550, 'actual images/hijabs-georgette/navy-blue-georgette.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Neon Peach -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Neon Peach', 550, 'actual images/hijabs-georgette/neon-peach-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/neon-peach-georgette-hijab.png"
+                                            alt="Georgette Hijab - Neon Peach"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Neon Peach
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Neon Peach', 550, 'actual images/hijabs-georgette/neon-peach-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Nude Pink -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Nude Pink', 550, 'actual images/hijabs-georgette/nude-pink-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/nude-pink-georgette-hijab.png"
+                                            alt="Georgette Hijab - Nude Pink"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Nude Pink
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Nude Pink', 550, 'actual images/hijabs-georgette/nude-pink-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Oatmeal -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Oatmeal', 550, 'actual images/hijabs-georgette/oatmeal-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/oatmeal-georgette-hijab.png"
+                                            alt="Georgette Hijab - Oatmeal"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Oatmeal
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Oatmeal', 550, 'actual images/hijabs-georgette/oatmeal-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Sage -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Sage', 550, 'actual images/hijabs-georgette/sage-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/sage-georgette-hijab.png"
+                                            alt="Georgette Hijab - Sage"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Sage
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Sage', 550, 'actual images/hijabs-georgette/sage-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Seafoam -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Seafoam', 550, 'actual images/hijabs-georgette/seafoam-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/seafoam-georgette-hijab.png"
+                                            alt="Georgette Hijab - Seafoam"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Seafoam
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Seafoam', 550, 'actual images/hijabs-georgette/seafoam-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Steel Grey -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Steel Grey', 550, 'actual images/hijabs-georgette/steel-grey-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/steel-grey-georgette-hijab.png"
+                                            alt="Georgette Hijab - Steel Grey"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Steel Grey
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Steel Grey', 550, 'actual images/hijabs-georgette/steel-grey-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Teal -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Teal', 550, 'actual images/hijabs-georgette/teal-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/teal-georgette-hijab.png"
+                                            alt="Georgette Hijab - Teal"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Teal
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Teal', 550, 'actual images/hijabs-georgette/teal-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- White -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - White', 550, 'actual images/hijabs-georgette/white-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/white-georgette-hijab.png"
+                                            alt="Georgette Hijab - White"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - White
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - White', 550, 'actual images/hijabs-georgette/white-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Yale -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Yale', 550, 'actual images/hijabs-georgette/yale-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/yale-georgette-hijab.png"
+                                            alt="Georgette Hijab - Yale"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Yale
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Yale', 550, 'actual images/hijabs-georgette/yale-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Burnt Orange -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Georgette Hijab - Gold', 550, 'actual images/hijabs-georgette/burnt-orange-georgette-hijab.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-georgette/burnt-orange-georgette-hijab.png"
+                                            alt="Georgette Hijab - Gold"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Georgette - Orange
+                                    </h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 750</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 550</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Georgette Hijab - Gold', 550, 'actual images/hijabs-georgette/burnt-orange-georgette-hijab.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+
+                        </section>
+                    </section>
+
+                    <!-- viscose -->
+                    <section id="viscose" class="tab-content hidden">
+
+                        <!-- Title -->
+                        <h1 class="text-2xl font-medium md:text-4xl mb-4 md:mb-6 lg:mb-8 my-5">
+                            Premium Visocse Hijab
+                        </h1>
+
+                        <!-- Shop Section -->
+                        <section class="grid sm:grid-cols-2 items-center gap-x-6 md:grid-cols-3 md:gap-x-5">
+                            <!-- black -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Viscose Hijab - Black', 800, 'actual images/hijabs-viscose/black-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/black-viscose.png"
+                                            alt="Georgette Hijab - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Black
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Black Hijab', 800, 'actual images/hijabs-viscose/black-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Desertrose -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <a href="#"
+                                        onclick="viewProduct('Viscose Hijab - Desert Rose', 800, 'actual images/hijabs-viscose/desertrose-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/desertrose-viscose.png"
+                                            alt="Viscose Hijab - Desert Rose"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Desert Rose
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Desert Rose', 800, 'actual images/hijabs-viscose/desertrose-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Chestnut -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <a href="#"
+                                        onclick="viewProduct('Viscose Hijab - Chestnut', 800, 'actual images/hijabs-viscose/chesnut-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/chesnut-viscose.png"
+                                            alt="Viscose Hijab - Chestnut"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Chestnut
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Chestnut', 800, 'actual images/hijabs-viscose/chesnut-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Charcoal -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <a href="#"
+                                        onclick="viewProduct('Viscose Hijab - Charcoal', 800, 'actual images/hijabs-viscose/charcoal-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/charcoal-viscose.png"
+                                            alt="Viscose Hijab - Charcoal"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Charcoal
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Charcoal', 800, 'actual images/hijabs-viscose/charcoal-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Henna -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <a href="#"
+                                        onclick="viewProduct('Viscose Hijab - Henna', 800, 'actual images/hijabs-viscose/henna-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/henna-viscose.png"
+                                            alt="Viscose Hijab - Henna"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Henna
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Henna', 800, 'actual images/hijabs-viscose/henna-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Ivorydust -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Visocse - Ivory Dust', 800, 'actual images/hijabs-viscose/ivorydust-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/ivorydust-viscose.png"
+                                            alt="Georgette Hijab - Ivory Dust"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Ivory Dust
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Ivory Dust', 800, 'actual images/hijabs-viscose/ivorydust-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Navyblue -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Visocse - Ivory Dust', 800, 'actual images/hijabs-viscose/navyblue-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/navyblue-viscose.png"
+                                            alt="Georgette Hijab - Ivory Dust"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Navy Blue
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Navy Blue', 800, 'actual images/hijabs-viscose/navyblue-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Nutella -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Visocse - Ivory Dust', 800, 'actual images/hijabs-viscose/nutella-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/nutella-viscose.png"
+                                            alt="Georgette Hijab - Ivory Dust"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Nutella
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Nutella', 800, 'actual images/hijabs-viscose/nutella-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Plum -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Visocse - Plum', 800, 'actual images/hijabs-viscose/plum-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/plum-viscose.png"
+                                            alt="Georgette Hijab - Ivory Dust"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Plum
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Plum', 800, 'actual images/hijabs-viscose/plum-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                            <!-- Seafoam -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+
+                                    <!-- Image link with viewProduct() -->
+                                    <a href="#"
+                                        onclick="viewProduct('Visocse - Seafoam', 800, 'actual images/hijabs-viscose/seafoam-viscose.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-viscose/seafoam-viscose.png"
+                                            alt="Georgette Hijab - Ivory Dust"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">
+                                        Visocse - Seafoam
+                                    </h3>
+
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <button
+                                        onclick="addToCart('Viscose Hijab - Seafoam', 800, 'actual images/hijabs-viscose/seafoam-viscose.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+
+                    <!-- Premium Georgette -->
+                    <section id="premium-georgette" class="tab-content hidden">
+                        <!-- Title -->
+                        <h1 class="text-2xl font-medium md:text-4xl mb-4 md:mb-6 lg:mb-8 my-5">
+                            Premium Georgette Hijab
+                        </h1>
+                        <!-- Shop Section -->
+                        <section class="grid sm:grid-cols-2 items-center gap-x-6 md:grid-cols-3 md:gap-x-5">
+
+
+                        </section>
+                    </section>
+
+                    <!-- Silk -->
+                    <section id="silk" class="tab-content hidden">
+                        <!-- Title -->
+                        <h1 class="text-2xl font-medium md:text-4xl mb-4 md:mb-6 lg:mb-8 my-5">
+                            Luxury Silk Hijab
+                        </h1>
+
+                        <!-- Shop Section -->
+                        <section class="grid sm:grid-cols-2 items-center gap-x-6 md:grid-cols-3 md:gap-x-5">
+                            <!-- Black -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Black', 800, 'actual images/hijabs-silk/black-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/black-silk.png" alt="Glossy Silk - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Black</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Black', 800, 'actual images/hijabs-silk/black-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Burgundy -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Burgundy', 800, 'actual images/hijabs-silk/burgundy-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/burgundy-silk.png"
+                                            alt="Glossy Silk - Burgundy"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Burgundy</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Burgundy', 800, 'actual images/hijabs-silk/burgundy-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Emerald -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Emerald', 800, 'actual images/hijabs-silk/emerald-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/emerald-silk.png"
+                                            alt="Glossy Silk - Emerald"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Emerald</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Emerald', 800, 'actual images/hijabs-silk/emerald-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Maroon -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Maroon', 800, 'actual images/hijabs-silk/maroon-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/maroon-silk.png" alt="Glossy Silk - Maroon"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Maroon</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Maroon', 800, 'actual images/hijabs-silk/maroon-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Nutella -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Nutella', 800, 'actual images/hijabs-silk/nutella-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/nutella-silk.png"
+                                            alt="Glossy Silk - Nutella"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Nutella</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Nutella', 800, 'actual images/hijabs-silk/nutella-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w/[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Seafoam -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Seafoam', 800, 'actual images/hijabs-silk/seafoam-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/seafoam-silk.png" alt="Glossy Silk - Black"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Seafoam</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Seafoam', 800, 'actual images/hijabs-silk/seafoam-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Silver -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Silver', 800, 'actual images/hijabs-silk/silver-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/silver-silk.png"
+                                            alt="Glossy Silk - Burgundy"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Silver</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Silver', 800, 'actual images/hijabs-silk/silver-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Smoke Grey -->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Smoke Grey', 800, 'actual images/hijabs-silk/smokegrey-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/smokegrey-silk.png"
+                                            alt="Glossy Silk - Smoke Grey"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Emerald</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Smoke Grey', 800, 'actual images/hijabs-silk/smokegrey-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                            <!-- Vinatge Pink-->
+                            <div class="product-card w-[270px] md:w-[220px] lg:w-[280px] 2xl:w-[320px] mx-auto py-2">
+                                <div
+                                    class="relative flex flex-col items-center p-3 transition-transform duration-300 hover:scale-105">
+                                    <a href="#"
+                                        onclick="viewProduct('Glossy Silk - Vinatge Pink', 800, 'actual images/hijabs-silk/vintagepink-silk.png'); return false;"
+                                        class="relative w-full">
+                                        <img src="actual images/hijabs-silk/vintagepink-silk.png" alt="Glossy Silk - Maroon"
+                                            class="w-full h-auto object-contain shadow-sm shadow-gray-600" />
+                                    </a>
+                                    <h4 class="pt-2 font-semibold text-sm text-center text-gray-500">Hijab Gallery</h4>
+                                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-center">Glossy Silk -
+                                        Vinatge Pink</h3>
+                                    <div class="flex gap-2 justify-center items-center">
+                                        <span class="text-gray-500 line-through text-xs sm:text-base">Rs 1000</span>
+                                        <span class="text-red-500 text-xs sm:text-base">Rs 800</span>
+                                    </div>
+                                    <button
+                                        onclick="addToCart('Glossy Silk - Vinatge Pink', 800, 'actual images/hijabs-silk/vintagepink-silk.png')"
+                                        class="mt-2 bg-black text-white w-[140px] sm:w-[160px] md:w-[180px] py-1 border border-transparent hover:bg-transparent hover:border-black hover:text-black transition-colors duration-300">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+
+                           
+                        </section>
+                    </section>
+
+                </section>
+            </section>
+    </main>
+    <div id="footer"></div>
+    <script src="assets/js/slider.js"></script>
+    <script src="assets/js/load_header.js"></script>
+    <script src="assets/js/load_footer.js"></script>
+
+    <script src="assets/js/hijab_tabs.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+</body>
+
+</html>
